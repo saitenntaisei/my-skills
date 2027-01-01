@@ -11,7 +11,8 @@
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/vercel-labs/skills.git",
-        "path": "skills/find-skills"
+        "path": "skills/find-skills",
+        "sha": "69d73634c66af94d1a381dac31bc01a2908834da"
       },
       "skills": "./",
       "strict": false
@@ -22,7 +23,8 @@
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/cli/cli.git",
-        "path": "skills/gh"
+        "path": "skills/gh",
+        "sha": "997fff9eb8892bc26c22f35177e5010b90345dc9"
       },
       "skills": "./",
       "strict": false
@@ -33,7 +35,8 @@
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/herdrdev/herdr.git",
-        "path": "skills/herdr"
+        "path": "skills/herdr",
+        "sha": "1cbd794559fb139f95f1bdb4b2a8998082017d0e"
       },
       "skills": "./",
       "strict": false
@@ -44,7 +47,8 @@
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/stablyai/orca.git",
-        "path": "skills/orchestration"
+        "path": "skills/orchestration",
+        "sha": "7ddb91aac812ff417f90fe1ff954eb0762e29eb9"
       },
       "skills": "./",
       "strict": false

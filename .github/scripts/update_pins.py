@@ -1,11 +1,12 @@
 """Pin every plugin in marketplace.json to the newest upstream commit.
 
-For a plugin in a subdirectory, the pin is the last commit that touched that
-subdirectory, so unrelated upstream commits do not cause an update here.
+The pin is the last commit that touched the skill folder itself, so changes to
+other files or neighbouring skills upstream do not cause an update here.
 A plugin that cannot be checked keeps its current pin, and the exit code is 1.
 """
 import json
 import os
+import posixpath
 import re
 import sys
 import urllib.parse
@@ -25,12 +26,15 @@ def api(endpoint, **query):
         return json.load(response)
 
 
-def latest_sha(source):
+def latest_sha(plugin):
+    source = plugin["source"]
     match = re.fullmatch(r"https://github\.com/([\w.-]+/[\w.-]+?)(?:\.git)?", source["url"])
     if not match:
         raise ValueError(f"not a GitHub URL: {source['url']}")
-    repo, path = match[1], source.get("path", "")
-    commits = api(f"repos/{repo}/commits", per_page=1, **({"path": path} if path else {}))
+    repo = match[1]
+    (skill,) = plugin["skills"]
+    path = posixpath.normpath(posixpath.join(source["path"], skill))
+    commits = api(f"repos/{repo}/commits", per_page=1, path=path)
     if not commits:
         raise ValueError(f"no commits for {path!r} in {repo}")
     sha = commits[0]["sha"]
@@ -48,7 +52,7 @@ def main():
     for plugin in marketplace["plugins"]:
         source = plugin["source"]
         try:
-            sha = latest_sha(source)
+            sha = latest_sha(plugin)
         except Exception as error:
             print(f"::error::{plugin['name']}: {error}")
             failed = True

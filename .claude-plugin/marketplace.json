@@ -1,11 +1,53 @@
 {
   "name": "my-skills",
-  "owner": { "name": "saitenntaisei" },
+  "owner": {
+    "name": "saitenntaisei"
+  },
   "description": "References to agent skills in their official repositories.",
   "plugins": [
-    { "name": "find-skills", "description": "Discover and install agent skills (vercel-labs/skills).", "source": { "source": "git-subdir", "url": "https://github.com/vercel-labs/skills.git", "path": "skills/find-skills" }, "skills": "./", "strict": false },
-    { "name": "gh", "description": "Patterns for the GitHub CLI (cli/cli).", "source": { "source": "git-subdir", "url": "https://github.com/cli/cli.git", "path": "skills/gh" }, "skills": "./", "strict": false },
-    { "name": "herdr", "description": "Control Herdr (herdrdev/herdr).", "source": { "source": "git-subdir", "url": "https://github.com/herdrdev/herdr.git", "path": "skills/herdr" }, "skills": "./", "strict": false },
-    { "name": "orchestration", "description": "Orca orchestration skill (stablyai/orca).", "source": { "source": "git-subdir", "url": "https://github.com/stablyai/orca.git", "path": "skills/orchestration" }, "skills": "./", "strict": false }
+    {
+      "name": "find-skills",
+      "description": "Discover and install agent skills (vercel-labs/skills).",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/vercel-labs/skills.git",
+        "path": "skills/find-skills"
+      },
+      "skills": "./",
+      "strict": false
+    },
+    {
+      "name": "gh",
+      "description": "Patterns for the GitHub CLI (cli/cli).",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/cli/cli.git",
+        "path": "skills/gh"
+      },
+      "skills": "./",
+      "strict": false
+    },
+    {
+      "name": "herdr",
+      "description": "Control Herdr (herdrdev/herdr).",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/herdrdev/herdr.git",
+        "path": "skills/herdr"
+      },
+      "skills": "./",
+      "strict": false
+    },
+    {
+      "name": "orchestration",
+      "description": "Orca orchestration skill (stablyai/orca).",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/stablyai/orca.git",
+        "path": "skills/orchestration"
+      },
+      "skills": "./",
+      "strict": false
+    }
   ]
 }

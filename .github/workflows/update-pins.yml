@@ -1,0 +1,43 @@
+name: Update plugin pins
+
+# claude.ai re-syncs this marketplace only when this repository changes, so this
+# job commits a new pin whenever an upstream skill changes.
+on:
+  schedule:
+    - cron: "17 18 * * *" # 03:17 JST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-pins
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Look up the newest upstream commits
+        id: pins
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/update_pins.py
+
+      - name: Commit changed pins
+        run: |
+          if git diff --quiet; then
+            echo "No upstream changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update plugin pins"
+          git push
+
+      - name: Report plugins that could not be checked
+        if: steps.pins.outcome == 'failure'
+        run: exit 1
